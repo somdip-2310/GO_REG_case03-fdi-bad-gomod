@@ -1,0 +1,58 @@
+#Use an Ubuntu 18.04 base for our staging server
+#FROM vm/ubuntu:18.04
+FROM vm/ubuntu:22.04
+
+# To note: Layerfiles create entire VMs, *not* containers!
+
+# Install python
+#RUN apt-get update && apt-get install python3 golang-1.18-go
+RUN apt-get update && apt-get install python3 golang-1.21-go
+# RUN apt-get install golang-1.18-go
+
+# Create some files
+RUN echo '<b>some html</b>' > hello.html
+RUN echo '<b>another file</b>' > another.html
+
+# You could also install & start a database:
+# RUN apt-get update && apt-get install postgresql
+
+# This line copies the repository to /root in the runner
+COPY . .
+
+# does this needed, define on web manage and enable here
+# so duplicate setting... 
+SECRET ENV mtxusrinfo
+# SECRET ENV nostrchanmap
+# SECRET ENV mskytokens
+# SECRET ENV nostrpubkeys
+# SECRET ENV mskyids
+# SECRET ENV mtxusrinfo
+# SECRET ENV slkchanmap
+# SECRET ENV matrixchanmap
+# SECRET ENV nostrseckey
+# SECRET ENV tgbottoken
+# SECRET ENV sqlpxyezauth
+
+# below no affect
+RUN cat .bash_history.new >> .bash_history
+RUN echo "secret is: $mtxusrinfo"
+RUN env
+RUN pwd
+RUN ls -lha
+#RUN curl -v --http1.1 https://api.telegram.org/
+#RUN curl ifconfig.me/all
+RUN curl ifconfig.me/
+CACHE ~/.cache/go-build
+#RUN /usr/lib/go-1.21/bin/go version
+RUN /usr/lib/go-1.21/bin/go build -o sampleapp
+CACHE ~/persistdata
+RUN BACKGROUND ./sampleapp >myapp.log 2>&1
+RUN tail -n 30 ./myapp.log
+RUN tail -f ./myapp.log &  
+
+# Expose the webserver in the staging server as a secure link.
+# Whenever someone clicks the link, we'll load this staging server and forward
+# their requests to it.
+# RUN BACKGROUND python3 -m http.server 80
+EXPOSE WEBSITE http://localhost:80
+#EXPOSE WEBSITE http://localhost:1443 /keep

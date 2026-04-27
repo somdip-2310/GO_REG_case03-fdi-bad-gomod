@@ -1,0 +1,5 @@
+curl ifconfig.me/all
+git status
+git log
+tail sampleapp.log
+tail -f sampleapp.log

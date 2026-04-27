@@ -1,0 +1,32 @@
+# not full netlify UI feature support in this file
+# this file put repo root or where?
+
+# netlify UI setting values
+#Build settings
+#Runtime Not set
+#Base directory /
+#Package directory Not set
+#Build command go build -v
+#Publish directory netlify/public
+#Functions directory  netlify/funcs
+#Build status    Active
+#Learn more about configuring builds in the docs
+# To modify the Go version used for your builds, change the build image for your site at Project configuration > Build & deploy > Continuous Deployment > Build image selection.
+# Ubuntu Noble 24.04 => Focal 20.04
+
+[build]
+#  command = "./build.sh"
+#  functions = "functions"
+#   command = "go build -v -ldflags=-checklinkname=0"
+command = "pwd && netlify/funcs/build.sh"
+   functions = "netlify/funcs"
+  publish = "netlify/public"
+
+#[build.environment]
+#  GO_IMPORT_PATH = "github.com/carlmjohnson/netlify-go-function-demo"
+#  GO111MODULE = "on"
+
+#[[redirects]]
+#  from = "/api/*"
+#  to = "/.netlify/functions/gateway/:splat"
+#  status = 200

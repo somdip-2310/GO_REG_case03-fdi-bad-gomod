@@ -1,0 +1,122 @@
+<multistatus xmlns:d="DAV:">
+  <response>
+    <href>http://localhost/api/dav/QQ_6.9.29_240305_01.dmg</href>
+    <propstat>
+      <prop>
+        <getcontentlength>322670600</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>application/x-apple-diskimage</getcontenttype>
+        <displayname>QQ_6.9.29_240305_01.dmg</displayname>
+        <getlastmodified>Wed, 08 May 2024 19:28:31 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/abcd.txt</href>
+    <propstat>
+      <prop>
+        <getcontentlength>40593</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>text/plain</getcontenttype>
+        <displayname>abcd.txt</displayname>
+        <getlastmodified>Tue, 07 May 2024 20:02:01 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/d3</href>
+    <propstat>
+      <prop>
+        <getcontentlength>64</getcontentlength>
+        <resourcetype>
+          <collection/>
+        </resourcetype>
+        <getcontenttype/>
+        <displayname>d3</displayname>
+        <getlastmodified>Tue, 07 May 2024 19:59:09 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/ddd</href>
+    <propstat>
+      <prop>
+        <getcontentlength>64</getcontentlength>
+        <resourcetype>
+          <collection/>
+        </resourcetype>
+        <getcontenttype/>
+        <displayname>ddd</displayname>
+        <getlastmodified>Tue, 07 May 2024 17:37:28 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/qTox1.7.3%20%282024.5.8%2C%2012.35%29.dmg</href>
+    <propstat>
+      <prop>
+        <getcontentlength>97175689</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>application/x-apple-diskimage</getcontenttype>
+        <displayname>qTox1.7.3%20%282024.5.8%2C%2012.35%29.dmg</displayname>
+        <getlastmodified>Tue, 07 May 2024 20:02:37 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/qTox1.7.3.dmg</href>
+    <propstat>
+      <prop>
+        <getcontentlength>97175689</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>application/x-apple-diskimage</getcontenttype>
+        <displayname>qTox1.7.3.dmg</displayname>
+        <getlastmodified>Tue, 07 May 2024 20:02:37 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/tstfile1%20%282024.5.8%2C%2012.34%29%20%282024.5.8%2C%2014.10%29.txt</href>
+    <propstat>
+      <prop>
+        <getcontentlength>9</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>text/plain</getcontenttype>
+        <displayname>tstfile1%20%282024.5.8%2C%2012.34%29%20%282024.5.8%2C%2014.10%29.txt</displayname>
+        <getlastmodified>Tue, 07 May 2024 16:36:30 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+  <response>
+    <href>http://localhost/api/dav/tstfile1%20%282024.5.8%2C%2012.34%29.txt</href>
+    <propstat>
+      <prop>
+        <getcontentlength>9</getcontentlength>
+        <resourcetype>
+          <document/>
+        </resourcetype>
+        <getcontenttype>text/plain</getcontenttype>
+        <displayname>tstfile1%20%282024.5.8%2C%2012.34%29.txt</displayname>
+        <getlastmodified>Tue, 07 May 2024 16:36:30 GMT</getlastmodified>
+      </prop>
+    </propstat>
+    <status>HTTP/1.1 200 OK</status>
+  </response>
+</multistatus>

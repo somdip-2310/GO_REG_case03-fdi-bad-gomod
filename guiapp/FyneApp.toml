@@ -1,0 +1,8 @@
+Website = "https://example.com"
+
+[Details]
+  Icon = "mobileIcon.png"
+  Name = "fedyui"
+  ID = "yti.fedyui"
+  Version = "1.0.0"
+  Build = 23

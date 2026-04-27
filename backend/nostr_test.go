@@ -1,0 +1,28 @@
+package backend
+
+import (
+	"log"
+	"testing"
+
+	"github.com/envsh/fedind/envcfg"
+	"github.com/kitech/gopp"
+)
+
+func Test_NostrNjumpEventRelays(t *testing.T) {
+	evid := "6d649e33c7b1c3b18cccff3430823e9b6b69b326a3f429eddc7e8885e0fae651"
+	relays, err := NostrNjumpEventRelays(evid)
+	log.Println(relays)
+	if err != nil {
+		t.Error(err)
+	}
+}
+
+func TestNostrDecryptPrivchanEvent(t *testing.T) {
+
+	channame := "ytblp"
+	chankey := envcfg.Nostrchanmap[channame]
+	msg := "AdxKAc2T0jKlE5jnMwcDlc8+Fp7FWqCfK5kfj2kB0jjpoMaRz6zTYonaGzV9VAwApfhJ6aQmRjm6nu/SpqIhIbjeG/x5uOvzMLY21YIbuUneSQ2wXYrVOLZRY6OyqRomz0HfgtxnuJUJTK4Mw6aGr1aEhzijfEuGoUWpymt+4NFTlYu4gX28UWFGxYHhD8SQd5N1TCjRzVE3uh5dwhOlhzg4WzFA8zRJdHXzteimm0Pl60B+mTpaoiQzmhe0ie/K/GWQINDH/+Ws+2huJSrhfFGolDPRPhpds2Cz/lVii6lK/+cstaxmh6s+5l6HVyPfqssnxcK90KTu8c82OkShPzboqZS3tS/h8TN1jcQI10KTNf51eeVhoOyJoOZExkc7f5utQLbBNObpuEDFxHl78msZ2etKl3q4zcoZ7IMU/ysY1tieOWd83ySBX1YwGk/kcp5l1rC9jn+hgVoBa916hrfUJf2QNkZUkDhts5AkHjUOWhGEWAb1VKccQ84+wkwDHAa+kp5dxoS4ETWg/KeFCgYOaMa8QYMFSJpysvgGkRQ4LNxHB6tsm91A3+6w6virOpybjvdJlc5Y4AwJQSJ8pGEOUtCVwC7r0fhbKzKfbcCm9gohFfCthVazr4oCc2hADqaajltirkFY8OZ5iaenJ+wtUT6hfeTUsCMy8wGO8gIbpE0AsGbLsQgXrZ1Hk3hz2aXc3rgHi2qIzZEEAtGkPo3cPE6EQINhYII4M4xaHTgv3rB8SJfizKrBbGUlfvMExcFxomDx7QokhZHhJsWdQ2+oi+DenmApOr2zZw5Ug9JjyKWyF4sbc6sFvLOZmO64foW+gGHtocPMTqucUQSQysxbKNvSt0cDWBM97Cg8Nu9rQsc1VzOlsZL3LJ1xC2cZd3D0DwwqAnp8pEuaSIx0WdkPReFEh6bYgWnPFD3K79Jrocv9ijDm5HYohf2NuctpgEHDbwKInEvLEtGkvoheGsQc+PmJ7JEcy4LCuflyEEoRj90n8ejivajTuTA7LhX5xy6AEcIT04Cgxpu7Gmr7pfukgnql7GA9q37YNWW2XU8cCw5ymoZPgirRDhOoo5RhrfbSHdUFKT72tMImYFZef1ZOuPAnitFItDWdfAvxPXuttOkn84tQxSBxJk5p8cd6YBZi/IC8DJ0KRAj+MsIE118Lb7F7Jhlj9XJlohdX3lC93VyNSYuXFNzZrG7YqRttjqpSFeD0R7Ty8iJOFIJQpVqi/Ed4d3jUWezmyZQ/mSnSM+xjCFL44olert0Q7UYNOdtEfyMItNf5/2F8wlAdR4mBJbv8oqCytQrvsgYNjhBJWct0KGfQL1K8VkOtD1HO7P4yZRJzJij7Xr+cfhTQPUhcxO6sXtREQE3xcg=="
+	val, err := NostrDecrypt1059Event(envcfg.Nostrseckey, chankey, msg)
+	gopp.ErrPrint(err)
+	log.Println(val)
+}
